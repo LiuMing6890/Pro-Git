@@ -380,7 +380,7 @@ Git 自带一个 `git config` 的工具来帮助设置控制 Git 外观和行为
 
 每一个级别会覆盖上一级别的配置，所以 `.git/config` 的配置变量会覆盖 `/etc/gitconfig` 中的配置变量。
 
-在 Windows 系统中，Git 会查找 `$HOME` 目录下（一般情况下是 `C:\Users\$USER`）的 `.gitconfig` 文件。 Git 同样也会寻找 `/etc/gitconfig` 文件，但只限于 MSys 的根目录下，即安装 Git 时所选的目标位置。 如果你在 Windows 上使用 Git 2.x 以后的版本，那么还有一个系统级的配置文件，Windows XP 上在 `C:\Documents and Settings\All Users\Application Data\Git\config`，Windows Vista 及其以后的版本在 `C:\ProgramData\Git\config`。此文件只能以管理员权限通过 `git config -f &lt;file&gt;` 来修改。
+在 Windows 系统中，Git 会查找 `$HOME` 目录下（一般情况下是 `C:\Users\$USER`）的 `.gitconfig` 文件。 Git 同样也会寻找 `/etc/gitconfig` 文件，但只限于 MSys 的根目录下，即安装 Git 时所选的目标位置。 如果你在 Windows 上使用 Git 2.x 以后的版本，那么还有一个系统级的配置文件，Windows XP 上在 `C:\Documents and Settings\All Users\Application Data\Git\config`，Windows Vista 及其以后的版本在 `C:\ProgramData\Git\config`。此文件只能以管理员权限通过 `git config -f <file>` 来修改。
 
 你可以通过以下命令查看所有的配置以及它们所在的文件：
 
@@ -444,7 +444,7 @@ color.diff=auto
 
 你可能会看到重复的变量名，因为 Git 会从不同的文件中读取同一个配置（例如：`/etc/gitconfig` 与 `~/.gitconfig`）。 这种情况下，Git 会使用它找到的每一个变量的最后一个配置。
 
-你可以通过输入 `git config &lt;key&gt;`： 来检查 Git 的某一项配置：
+你可以通过输入 `git config <key>`： 来检查 Git 的某一项配置：
 
 ```console
 $ git config user.name
@@ -566,7 +566,7 @@ $ git commit -m 'initial project version'
 
 如果你想获得一份已经存在了的 Git 仓库的拷贝，比如说，你想为某个开源项目贡献自己的一份力，这时就要用到 `git clone` 命令。 如果你对其它的 VCS 系统（比如说 Subversion）很熟悉，请留心一下你所使用的命令是"clone"而不是"checkout"。 这是 Git 区别于其它版本控制系统的一个重要特性，Git 克隆的是该 Git 仓库服务器上的几乎所有数据，而不是仅仅复制完成你的工作所需要文件。 当你执行 `git clone` 命令的时候，默认配置下远程 Git 仓库中的每一个文件的每一个版本都将被拉取下来。 事实上，如果你的服务器的磁盘坏掉了，你通常可以使用任何一个克隆下来的用户端来重建服务器上的仓库 （虽然可能会丢失某些服务器端的钩子（hook）设置，但是所有版本的数据仍在，详见 [在服务器上搭建 Git](#42-在服务器上搭建-git)）。
 
-克隆仓库的命令是 `git clone &lt;url&gt;`。 比如，要克隆 Git 的链接库 `libgit2`，可以用下面的命令：
+克隆仓库的命令是 `git clone <url>`。 比如，要克隆 Git 的链接库 `libgit2`，可以用下面的命令：
 
 ```console
 $ git clone https://github.com/libgit2/libgit2
@@ -650,7 +650,7 @@ Changes to be committed:
     new file:   README
 ```
 
-只要在 `Changes to be committed` 这行下面的，就说明是已暂存状态。 如果此时提交，那么该文件在你运行 `git add` 时的版本将被留存在后续的历史记录中。 你可能会想起之前我们使用 `git init` 后就运行了 `git add &lt;files&gt;` 命令，开始跟踪当前目录下的文件。 `git add` 命令使用文件或目录的路径作为参数；如果参数是目录的路径，该命令将递归地跟踪该目录下的所有文件。
+只要在 `Changes to be committed` 这行下面的，就说明是已暂存状态。 如果此时提交，那么该文件在你运行 `git add` 时的版本将被留存在后续的历史记录中。 你可能会想起之前我们使用 `git init` 后就运行了 `git add <files>` 命令，开始跟踪当前目录下的文件。 `git add` 命令使用文件或目录的路径作为参数；如果参数是目录的路径，该命令将递归地跟踪该目录下的所有文件。
 
 ##### 暂存已修改的文件
 
@@ -1262,7 +1262,7 @@ $ git log --pretty=format:"%h %s" --graph
 
 ##### 限制输出长度
 
-除了定制输出格式的选项之外，`git log` 还有许多非常实用的限制输出长度的选项，也就是只输出一部分的提交。 之前你已经看到过 `-2` 选项了，它只会显示最近的两条提交， 实际上，你可以使用类似 `-&lt;n&gt;` 的选项，其中的 `n` 可以是任何整数，表示仅显示最近的 `n` 条提交。 不过实践中这个选项不是很常用，因为 Git 默认会将所有的输出传送到分页程序中，所以你一次只会看到一页的内容。
+除了定制输出格式的选项之外，`git log` 还有许多非常实用的限制输出长度的选项，也就是只输出一部分的提交。 之前你已经看到过 `-2` 选项了，它只会显示最近的两条提交， 实际上，你可以使用类似 `-<n>` 的选项，其中的 `n` 可以是任何整数，表示仅显示最近的 `n` 条提交。 不过实践中这个选项不是很常用，因为 Git 默认会将所有的输出传送到分页程序中，所以你一次只会看到一页的内容。
 
 但是，类似 `--since` 和 `--until` 这种按照时间作限制的选项很有用。 例如，下面的命令会列出最近两周的所有提交：
 
@@ -1290,7 +1290,7 @@ $ git log -S function_name
 
 | **选项** | **说明** |
 | --- | --- |
-| `-&lt;n&gt;` | 仅显示最近的 n 条提交。 |
+| `-<n>` | 仅显示最近的 n 条提交。 |
 | `--since`, `--after` | 仅显示指定时间之后的提交。 |
 | `--until`, `--before` | 仅显示指定时间之前的提交。 |
 | `--author` | 仅显示作者匹配指定字符串的提交。 |
@@ -1366,7 +1366,7 @@ Changes to be committed:
     modified:   CONTRIBUTING.md
 ```
 
-在 “Changes to be committed” 文字正下方，提示使用 `git reset HEAD &lt;file&gt;…​` 来取消暂存。 所以，我们可以这样来取消暂存 `CONTRIBUTING.md` 文件：
+在 “Changes to be committed” 文字正下方，提示使用 `git reset HEAD <file>…​` 来取消暂存。 所以，我们可以这样来取消暂存 `CONTRIBUTING.md` 文件：
 
 ```console
 $ git reset HEAD CONTRIBUTING.md
@@ -1422,7 +1422,7 @@ Changes to be committed:
 
 > <span style="color:#f14e32">**Important（重要）**</span>
 >
-> 请务必记得 `git checkout — &lt;file&gt;` 是一个危险的命令。 你对那个文件在本地的任何修改都会消失——Git 会用最近提交的版本覆盖掉它。 除非你确实清楚不想要对那个文件的本地修改了，否则请不要使用这个命令。
+> 请务必记得 `git checkout — <file>` 是一个危险的命令。 你对那个文件在本地的任何修改都会消失——Git 会用最近提交的版本覆盖掉它。 除非你确实清楚不想要对那个文件的本地修改了，否则请不要使用这个命令。
 
 如果你仍然想保留对那个文件做出的修改，但是现在仍然需要撤消，我们将会在 [Git 分支](#31-分支简介) 介绍保存进度与分支，这通常是更好的做法。
 
@@ -1488,7 +1488,7 @@ origin    git@github.com:mojombo/grit.git (push)
 
 ##### 添加远程仓库
 
-我们在之前的章节中已经提到并展示了 `git clone` 命令是如何自行添加远程仓库的， 不过这里将告诉你如何自己来添加它。 运行 `git remote add &lt;shortname&gt; &lt;url&gt;` 添加一个新的远程 Git 仓库，同时指定一个方便使用的简写：
+我们在之前的章节中已经提到并展示了 `git clone` 命令是如何自行添加远程仓库的， 不过这里将告诉你如何自己来添加它。 运行 `git remote add <shortname> <url>` 添加一个新的远程 Git 仓库，同时指定一个方便使用的简写：
 
 ```console
 $ git remote
@@ -1532,7 +1532,7 @@ $ git fetch <remote>
 
 ##### 推送到远程仓库
 
-当你想分享你的项目时，必须将其推送到上游。 这个命令很简单：`git push &lt;remote&gt; &lt;branch&gt;`。 当你想要将 `master` 分支推送到 `origin` 服务器时（再次说明，克隆时通常会自动帮你设置好那两个名字）， 那么运行这个命令就可以将你所做的备份到服务器：
+当你想分享你的项目时，必须将其推送到上游。 这个命令很简单：`git push <remote> <branch>`。 当你想要将 `master` 分支推送到 `origin` 服务器时（再次说明，克隆时通常会自动帮你设置好那两个名字）， 那么运行这个命令就可以将你所做的备份到服务器：
 
 ```console
 $ git push origin master
@@ -1542,7 +1542,7 @@ $ git push origin master
 
 ##### 查看某个远程仓库
 
-如果想要查看某一个远程仓库的更多信息，可以使用 `git remote show &lt;remote&gt;` 命令。 如果想以一个特定的缩写名运行这个命令，例如 `origin`，会得到像下面类似的信息：
+如果想要查看某一个远程仓库的更多信息，可以使用 `git remote show <remote>` 命令。 如果想以一个特定的缩写名运行这个命令，例如 `origin`，会得到像下面类似的信息：
 
 ```console
 $ git remote show origin
@@ -1778,7 +1778,7 @@ Date:   Sun Apr 27 20:43:35 2008 -0700
 
 ##### 共享标签
 
-默认情况下，`git push` 命令并不会传送标签到远程仓库服务器上。 在创建完标签后你必须显式地推送标签到共享服务器上。 这个过程就像共享远程分支一样——你可以运行 `git push origin &lt;tagname&gt;`。
+默认情况下，`git push` 命令并不会传送标签到远程仓库服务器上。 在创建完标签后你必须显式地推送标签到共享服务器上。 这个过程就像共享远程分支一样——你可以运行 `git push origin <tagname>`。
 
 ```console
 $ git push origin v1.5
@@ -1811,20 +1811,20 @@ To git@github.com:schacon/simplegit.git
 >
 > 推送两种标签
 >
-> 使用 `git push &lt;remote&gt; --tags` 推送标签并不会区分轻量标签和附注标签， 没有简单的选项能够让你只选择推送一种标签。
+> 使用 `git push <remote> --tags` 推送标签并不会区分轻量标签和附注标签， 没有简单的选项能够让你只选择推送一种标签。
 
 ##### 删除标签
 
-要删除掉你本地仓库上的标签，可以使用命令 `git tag -d &lt;tagname&gt;`。 例如，可以使用以下命令删除一个轻量标签：
+要删除掉你本地仓库上的标签，可以使用命令 `git tag -d <tagname>`。 例如，可以使用以下命令删除一个轻量标签：
 
 ```console
 $ git tag -d v1.4-lw
 Deleted tag 'v1.4-lw' (was e7d5add)
 ```
 
-注意上述命令并不会从任何远程仓库中移除这个标签，你必须用 `git push &lt;remote&gt; :refs/tags/&lt;tagname&gt;` 来更新你的远程仓库：
+注意上述命令并不会从任何远程仓库中移除这个标签，你必须用 `git push <remote> :refs/tags/<tagname>` 来更新你的远程仓库：
 
-第一种变体是 `git push &lt;remote&gt; :refs/tags/&lt;tagname&gt;`：
+第一种变体是 `git push <remote> :refs/tags/<tagname>`：
 
 ```console
 $ git push origin :refs/tags/v1.4-lw
@@ -2090,7 +2090,7 @@ $ git log --oneline --decorate --graph --all
 >
 > 创建新分支的同时切换过去
 >
-> 通常我们会在创建一个新分支后立即切换过去，这可以用 `git checkout -b &lt;newbranchname&gt;` 一条命令搞定。
+> 通常我们会在创建一个新分支后立即切换过去，这可以用 `git checkout -b <newbranchname>` 一条命令搞定。
 
 ### 3.2 分支的新建与合并
 
@@ -2284,7 +2284,7 @@ please contact us at email.support@github.com
 </div>
 ```
 
-上述的冲突解决方案仅保留了其中一个分支的修改，并且 `&lt;&lt;&lt;&lt;&lt;&lt;&lt;` , `=======` , 和 `&gt;&gt;&gt;&gt;&gt;&gt;&gt;` 这些行被完全删除了。 在你解决了所有文件里的冲突之后，对每个文件使用 `git add` 命令来将其标记为冲突已解决。 一旦暂存这些原本有冲突的文件，Git 就会将它们标记为冲突已解决。
+上述的冲突解决方案仅保留了其中一个分支的修改，并且 `<<<<<<<` , `=======` , 和 `>>>>>>>` 这些行被完全删除了。 在你解决了所有文件里的冲突之后，对每个文件使用 `git add` 命令来将其标记为冲突已解决。 一旦暂存这些原本有冲突的文件，Git 就会将它们标记为冲突已解决。
 
 如果你想使用图形化工具来解决冲突，你可以运行 `git mergetool`，该命令会为你启动一个合适的可视化合并工具，并带领你一步一步解决这些冲突：
 
@@ -2464,11 +2464,11 @@ If you are sure you want to delete it, run 'git branch -D testing'.
 
 #### 远程分支
 
-远程引用是对远程仓库的引用（指针），包括分支、标签等等。 你可以通过 `git ls-remote &lt;remote&gt;` 来显式地获得远程引用的完整列表， 或者通过 `git remote show &lt;remote&gt;` 获得远程分支的更多信息。 然而，一个更常见的做法是利用远程跟踪分支。
+远程引用是对远程仓库的引用（指针），包括分支、标签等等。 你可以通过 `git ls-remote <remote>` 来显式地获得远程引用的完整列表， 或者通过 `git remote show <remote>` 获得远程分支的更多信息。 然而，一个更常见的做法是利用远程跟踪分支。
 
 远程跟踪分支是远程分支状态的引用。它们是你无法移动的本地引用。一旦你进行了网络通信， Git 就会为你移动它们以精确反映远程仓库的状态。请将它们看做书签， 这样可以提醒你该分支在远程仓库中的位置就是你最后一次连接到它们的位置。
 
-它们以 `&lt;remote&gt;/&lt;branch&gt;` 的形式命名。 例如，如果你想要看你最后一次与远程仓库 `origin` 通信时 `master` 分支的状态，你可以查看 `origin/master` 分支。 你与同事合作解决一个问题并且他们推送了一个 `iss53` 分支，你可能有自己的本地 `iss53` 分支， 然而在服务器上的分支会以 `origin/iss53` 来表示。
+它们以 `<remote>/<branch>` 的形式命名。 例如，如果你想要看你最后一次与远程仓库 `origin` 通信时 `master` 分支的状态，你可以查看 `origin/master` 分支。 你与同事合作解决一个问题并且他们推送了一个 `iss53` 分支，你可能有自己的本地 `iss53` 分支， 然而在服务器上的分支会以 `origin/iss53` 来表示。
 
 这可能有一点儿难以理解，让我们来看一个例子。 假设你的网络里有一个在 `git.ourcompany.com` 的 Git 服务器。 如果你从这里克隆，Git 的 `clone` 命令会为你自动将其命名为 `origin`，拉取它的所有数据， 创建一个指向它的 `master` 分支的指针，并且在本地将其命名为 `origin/master`。 Git 也会给你一个与 origin 的 `master` 分支在指向同一个地方的本地 `master` 分支，这样你就有工作的基础。
 
@@ -2488,7 +2488,7 @@ If you are sure you want to delete it, run 'git branch -D testing'.
 
 *Figure 31. 本地与远程的工作可以分叉*
 
-如果要与给定的远程仓库同步数据，运行 `git fetch &lt;remote&gt;` 命令（在本例中为 `git fetch origin`）。 这个命令查找 “origin” 是哪一个服务器（在本例中，它是 `git.ourcompany.com`）， 从中抓取本地没有的数据，并且更新本地数据库，移动 `origin/master` 指针到更新之后的位置。
+如果要与给定的远程仓库同步数据，运行 `git fetch <remote>` 命令（在本例中为 `git fetch origin`）。 这个命令查找 “origin” 是哪一个服务器（在本例中，它是 `git.ourcompany.com`）， 从中抓取本地没有的数据，并且更新本地数据库，移动 `origin/master` 指针到更新之后的位置。
 
 ![`git fetch` 更新你的远程仓库引用。](images/remote-branches-3.png)
 
@@ -2510,7 +2510,7 @@ If you are sure you want to delete it, run 'git branch -D testing'.
 
 当你想要公开分享一个分支时，需要将其推送到有写入权限的远程仓库上。 本地的分支并不会自动与远程仓库同步——你必须显式地推送想要分享的分支。 这样，你就可以把不愿意分享的内容放到私人分支上，而将需要和别人协作的内容推送到公开分支。
 
-如果希望和别人一起在名为 `serverfix` 的分支上工作，你可以像推送第一个分支那样推送它。 运行 `git push &lt;remote&gt; &lt;branch&gt;`:
+如果希望和别人一起在名为 `serverfix` 的分支上工作，你可以像推送第一个分支那样推送它。 运行 `git push <remote> <branch>`:
 
 ```console
 $ git push origin serverfix
@@ -2563,7 +2563,7 @@ Switched to a new branch 'serverfix'
 
 从一个远程跟踪分支检出一个本地分支会自动创建所谓的“跟踪分支”（它跟踪的分支叫做“上游分支”）。 跟踪分支是与远程分支有直接关系的本地分支。 如果在一个跟踪分支上输入 `git pull`，Git 能自动地识别去哪个服务器上抓取、合并到哪个分支。
 
-当克隆一个仓库时，它通常会自动地创建一个跟踪 `origin/master` 的 `master` 分支。 然而，如果你愿意的话可以设置其他的跟踪分支，或是一个在其他远程仓库上的跟踪分支，又或者不跟踪 `master` 分支。 最简单的实例就是像之前看到的那样，运行 `git checkout -b &lt;branch&gt; &lt;remote&gt;/&lt;branch&gt;`。 这是一个十分常用的操作所以 Git 提供了 `--track` 快捷方式：
+当克隆一个仓库时，它通常会自动地创建一个跟踪 `origin/master` 的 `master` 分支。 然而，如果你愿意的话可以设置其他的跟踪分支，或是一个在其他远程仓库上的跟踪分支，又或者不跟踪 `master` 分支。 最简单的实例就是像之前看到的那样，运行 `git checkout -b <branch> <remote>/<branch>`。 这是一个十分常用的操作所以 Git 提供了 `--track` 快捷方式：
 
 ```console
 $ git checkout --track origin/serverfix
@@ -2723,7 +2723,7 @@ $ git merge client
 
 *Figure 41. 快进合并 `master` 分支，使之包含来自 `client` 分支的修改*
 
-接下来你决定将 `server` 分支中的修改也整合进来。 使用 `git rebase &lt;basebranch&gt; &lt;topicbranch&gt;` 命令可以直接将主题分支 （即本例中的 `server`）变基到目标分支（即 `master`）上。 这样做能省去你先切换到 `server` 分支，再对其执行变基命令的多个步骤。
+接下来你决定将 `server` 分支中的修改也整合进来。 使用 `git rebase <basebranch> <topicbranch>` 命令可以直接将主题分支 （即本例中的 `server`）变基到目标分支（即 `master`）上。 这样做能省去你先切换到 `server` 分支，再对其执行变基命令的多个步骤。
 
 ```console
 $ git rebase master server
@@ -3179,7 +3179,7 @@ $ which git-shell   # make sure git-shell is installed on your system.
 $ sudo -e /etc/shells  # and add the path to git-shell from last command
 ```
 
-现在你可以使用 `chsh &lt;username&gt; -s &lt;shell&gt;` 命令修改任一系统用户的 shell：
+现在你可以使用 `chsh <username> -s <shell>` 命令修改任一系统用户的 shell：
 
 ```console
 $ sudo chsh git -s $(which git-shell)
@@ -3649,7 +3649,7 @@ To jessica@githost:simplegit.git
    1edee6b..fbff5bc  master -> master
 ```
 
-上方输出信息中最后一行显示的是推送操作执行完毕后返回的一条很有用的消息。 消息的基本格式是 `&lt;oldref&gt;..&lt;newref&gt; fromref → toref`， `oldref` 的含义是推送前所指向的引用， `newref` 的含义是推送后所指向的引用， `fromref` 是将要被推送的本地引用的名字， `toref` 是将要被更新的远程引用的名字。 在后面的讨论中你还会看到类似的输出消息，所以对这条消息的含义有一些基础的了解将会帮助你理解仓库的诸多状态。 想要了解更多细节请访问文档 [git-push](https://git-scm.com/docs/git-push)。
+上方输出信息中最后一行显示的是推送操作执行完毕后返回的一条很有用的消息。 消息的基本格式是 `<oldref>..<newref> fromref → toref`， `oldref` 的含义是推送前所指向的引用， `newref` 的含义是推送后所指向的引用， `fromref` 是将要被推送的本地引用的名字， `toref` 是将要被更新的远程引用的名字。 在后面的讨论中你还会看到类似的输出消息，所以对这条消息的含义有一些基础的了解将会帮助你理解仓库的诸多状态。 想要了解更多细节请访问文档 [git-push](https://git-scm.com/docs/git-push)。
 
 John 稍候也做了些改动，将它们提交到了本地仓库中，然后试着将它们推送到同一个服务器：
 
@@ -4546,7 +4546,7 @@ $ git tag -a maintainer-pgp-pub 659ef797d181633c87ec71ac3f9ba29fe5775b92
 $ git show maintainer-pgp-pub | gpg --import
 ```
 
-人们可以使用这个 key 来校验所有由你签名的标签。 另外，如果你在标签信息中包含了一些操作说明，用户可以通过运行 `git show &lt;tag&gt;` 来获取更多关于标签校验的说明。
+人们可以使用这个 key 来校验所有由你签名的标签。 另外，如果你在标签信息中包含了一些操作说明，用户可以通过运行 `git show <tag>` 来获取更多关于标签校验的说明。
 
 ##### 生成一个构建号
 
@@ -4790,7 +4790,7 @@ To https://github.com/tonychacon/blink
 
 现在到 GitHub 上查看之前的项目副本，可以看到 GitHub 提示我们有新的分支， 并且显示了一个大大的绿色按钮让我们可以检查我们的改动，并给源项目创建拉取请求。
 
-你也可以到“Branches”（分支）页面查看分支并创建拉取请求： `https://github.com/&lt;用户名&gt;/&lt;项目名&gt;/branches`
+你也可以到“Branches”（分支）页面查看分支并创建拉取请求： `https://github.com/<用户名>/<项目名>/branches`
 
 ![拉取请求按钮](images/blink-02-pr.png)
 
@@ -4840,7 +4840,7 @@ To https://github.com/tonychacon/blink
 
 *Figure 96. 最终的拉取请求*
 
-如果你点开拉取请求的“Files Changed”（更改的文件）选项卡，你将会看到“整理过的”差异表 —— 也就是这个分支被合并到主分支之后将会产生的所有改动， 其实就是 `git diff master…​&lt;分支名&gt;` 命令的执行结果。 你可以浏览 [确定引入了哪些东西](#53-维护项目) 来了解更多关于差异表的知识。
+如果你点开拉取请求的“Files Changed”（更改的文件）选项卡，你将会看到“整理过的”差异表 —— 也就是这个分支被合并到主分支之后将会产生的所有改动， 其实就是 `git diff master…​<分支名>` 命令的执行结果。 你可以浏览 [确定引入了哪些东西](#53-维护项目) 来了解更多关于差异表的知识。
 
 你还会注意到，GitHub 会检查你的拉取请求是否能直接合并，如果可以，将会提供一个按钮来进行合并操作。 这个按钮只在你对版本库有写入权限并且可以进行简洁合并时才会显示。 你点击后 GitHub 将做出一个“非快进式”（non-fast-forward）合并， 即使这个合并 **能够** 快进式（fast-forward）合并，GitHub 依然会创建一个合并提交。
 
@@ -4930,7 +4930,7 @@ Git 的伟大之处就是你可以一直重复以上操作。如果你有一个�
 
 你的下个问题可能是“我该如何引用旧的拉取请求？”。 有许多方法可以让你在 GitHub 上的几乎任何地方引用其他东西。
 
-先从如何对拉取请求或议题（Issue）进行相互引用开始。所有的拉取请求和议题在项目中都会有一个独一无二的编号。 举个例子，你无法同时拥有 3 号拉取请求和 3 号议题。如果你想要引用任何一个拉取请求或议题， 你只需要在提交或描述中输入 `#&lt;编号&gt;` 即可。 你也可以指定引用其他版本库的议题或拉取请求，如果你想要引用其他人对该版本库的“Fork”中的议题或拉取请求， 输入 `用户名#&lt;编号&gt;`，如果在不同的版本库中，输入 `用户名/版本库名#&lt;编号&gt;`。
+先从如何对拉取请求或议题（Issue）进行相互引用开始。所有的拉取请求和议题在项目中都会有一个独一无二的编号。 举个例子，你无法同时拥有 3 号拉取请求和 3 号议题。如果你想要引用任何一个拉取请求或议题， 你只需要在提交或描述中输入 `#<编号>` 即可。 你也可以指定引用其他版本库的议题或拉取请求，如果你想要引用其他人对该版本库的“Fork”中的议题或拉取请求， 输入 `用户名#<编号>`，如果在不同的版本库中，输入 `用户名/版本库名#<编号>`。
 
 我们来看一个例子。假设我们对上个例子中的分支进行了变基，并为此创建一个新的拉取请求， 现在我们希望能在新的拉取请求中引用旧的拉取请求。 我们同时希望引用一个分叉出的项目中的议题和一个完全不同的项目中的议题， 就可以像 [在拉取请求中的交叉引用](#62-对项目做出贡献) 这样填写描述。
 
@@ -5019,7 +5019,7 @@ for(int i=0 ; i < 5 ; i++)
 
 ###### 引用
 
-如果你在回复一个很长的评论之中的一小段，你只需要复制你需要的片段，并在每行前添加 `&gt;` 符号即可。 事实上，因为这个功能会被经常用到，它也有一个快捷键。 只要你把你要回应的文字选中，并按下 `r` 键，选中的问题会自动引用并填入评论框。
+如果你在回复一个很长的评论之中的一小段，你只需要复制你需要的片段，并在每行前添加 `>` 符号即可。 事实上，因为这个功能会被经常用到，它也有一个快捷键。 只要你把你要回应的文字选中，并按下 `r` 键，选中的问题会自动引用并填入评论框。
 
 引用的部分就像这样:
 
@@ -5044,7 +5044,7 @@ How big are these slings and in particular, these arrows?
 
 *Figure 107. 表情符号自动完成器*
 
-你也可以在评论的任何地方使用 `:&lt;表情名称&gt;:` 来添加表情符号。 举个例子，你可以输入以下文字：
+你也可以在评论的任何地方使用 `:<表情名称>:` 来添加表情符号。 举个例子，你可以输入以下文字：
 
 ```text
 I :eyes: that :bug: and I :cold_sweat:.
@@ -5141,11 +5141,11 @@ $ git push (3)
 
 *Figure 112. 这是 “new repository” 表单.*
 
-这里除了一个你必须要填的项目名，其他字段都是可选的。 现在只需要点击 “Create Repository” 按钮，Duang!!! – 你就在 GitHub 上拥有了一个以 `&lt;user&gt;/&lt;project_name&gt;` 命名的新仓库了。
+这里除了一个你必须要填的项目名，其他字段都是可选的。 现在只需要点击 “Create Repository” 按钮，Duang!!! – 你就在 GitHub 上拥有了一个以 `<user>/<project_name>` 命名的新仓库了。
 
 因为目前暂无代码，GitHub 会显示有关创建新版本库或者关联到一个已有的 Git 版本库的一些说明。 我们不会在这里详细说明此项，如果你需要复习，去看 [Git 基础](#21-获取-git-仓库)。
 
-现在你的项目就托管在 GitHub 上了，你可以把 URL 给任何你想分享的人。 GitHub 上的项目可通过 HTTP 或 SSH 访问，HTTPS 为 `https://github.com/&lt;user&gt;/&lt;project_name&gt;`， SSH 为 `git@github.com:&lt;user&gt;/&lt;project_name&gt;`。 Git 可以通过以上两种 URL 进行抓取和推送，但是用户的访问权限又因连接时使用的证书不同而异。
+现在你的项目就托管在 GitHub 上了，你可以把 URL 给任何你想分享的人。 GitHub 上的项目可通过 HTTP 或 SSH 访问，HTTPS 为 `https://github.com/<user>/<project_name>`， SSH 为 `git@github.com:<user>/<project_name>`。 Git 可以通过以上两种 URL 进行抓取和推送，但是用户的访问权限又因连接时使用的证书不同而异。
 
 > <span style="color:#f14e32">**Note（注）**</span>
 >
@@ -5185,7 +5185,7 @@ $ git push (3)
 
 关于这个邮件有几个要注意的地方。 它会给你一个小的变动统计结果 — 一个包含合并请求中改变的文件和改变了多少的列表。 它还给你一个 GitHub 上进行合并请求操作的链接。 还有几个可以在命令行使用的 URL。
 
-如果你注意到 `git pull &lt;url&gt; patch-1` 这一行，这是一种合并远程分支的简单方式，无需必须添加一个远程分支。 我们很快会在 [检出远程分支](#53-维护项目) 讲到它。 如果你愿意，你可以创建并切换到一个主题分支，然后运行这个命令把合并请求合并进来。
+如果你注意到 `git pull <url> patch-1` 这一行，这是一种合并远程分支的简单方式，无需必须添加一个远程分支。 我们很快会在 [检出远程分支](#53-维护项目) 讲到它。 如果你愿意，你可以创建并切换到一个主题分支，然后运行这个命令把合并请求合并进来。
 
 还有一些有趣的 URL，像 `.diff` 和 `.patch`，就像你猜的那样，它们提供 diff 和 patch 的标准版本。 你可以技术性地用下面的方法合并“合并请求”：
 
@@ -5203,7 +5203,7 @@ $ curl https://github.com/tonychacon/fade/pull/1.patch | git am
 
 *Figure 116. 回复邮件会包含在帖子（thread）中。*
 
-一旦代码符合了你的要求，你想把它合并进来，你可以把代码拉取下来在本地进行合并，也可以用我们之前提到过的 `git pull &lt;url&gt; &lt;branch&gt;` 语法，或者把 fork 添加为一个 remote，然后进行抓取和合并。
+一旦代码符合了你的要求，你想把它合并进来，你可以把代码拉取下来在本地进行合并，也可以用我们之前提到过的 `git pull <url> <branch>` 语法，或者把 fork 添加为一个 remote，然后进行抓取和合并。
 
 对于很琐碎的合并，你也可以用 GitHub 网站上的 “Merge” 按钮。 它会做一个 “non-fast-forward” 合并，即使可以快进（fast-forward）合并也会产生一个合并提交记录。 就是说无论如何，只要你点击 merge 按钮，就会产生一个合并提交记录。 你可以在 [合并按钮和手工合并一个合并请求的指令.](#63-维护项目) 看到，如果你点击提示链接，GitHub 会给你所有的这些信息。
 
@@ -5239,7 +5239,7 @@ a5a7751a33b7e86c5e9bb07b26001bb17d775d1a	refs/pull/4/head
 
 如果版本库在 GitHub 上并且有打开的合并请求，你会得到一些以 `refs/pull/` 开头的引用。 它们实际上是分支，但因为它们不在 `refs/heads/` 中，所以正常情况下你克隆时不会从服务器上得到它们 ——抓取过程正常情况下会忽略它们。
 
-每个合并请求有两个引用——其中以 `/head` 结尾的引用指向的提交记录与合并请求分支中的最后一个提交记录是同一个。 所以如果有人在我们的版本库中开启了一个合并请求，他们的分支叫做 `bug-fix`， 指向 `a5a775` 这个提交记录，那么在 **我们的** 版本库中我们没有 `bug-fix` 分支（因为那是在他们的 fork 中）， 但我们 **可以** 有一个 `pull/&lt;pr#&gt;/head` 指向 `a5a775`。 这意味着我们可以很容易地拉取每一个合并请求分支而不用添加一堆远程仓库。
+每个合并请求有两个引用——其中以 `/head` 结尾的引用指向的提交记录与合并请求分支中的最后一个提交记录是同一个。 所以如果有人在我们的版本库中开启了一个合并请求，他们的分支叫做 `bug-fix`， 指向 `a5a775` 这个提交记录，那么在 **我们的** 版本库中我们没有 `bug-fix` 分支（因为那是在他们的 fork 中）， 但我们 **可以** 有一个 `pull/<pr#>/head` 指向 `a5a775`。 这意味着我们可以很容易地拉取每一个合并请求分支而不用添加一堆远程仓库。
 
 现在，你可以像直接抓取引用一样抓取那些分支或提交。
 
@@ -5366,7 +5366,7 @@ List-Unsubscribe: <mailto:unsub+i-XXX@reply.github.com>，...
 X-GitHub-Recipient-Address: tchacon@example.com
 ```
 
-这里有一些有趣的东西。如果你想高亮或者转发这个项目甚至这个合并请求相关的邮件， `Message-ID` 中的信息会以`&lt;user&gt;/&lt;project&gt;/&lt;type&gt;/&lt;id&gt;` 的格式展现所有的数据。 例如，如果这是一个问题（issue），那么 `&lt;type&gt;` 字段就会是 “issues” 而不是 “pull”。
+这里有一些有趣的东西。如果你想高亮或者转发这个项目甚至这个合并请求相关的邮件， `Message-ID` 中的信息会以`<user>/<project>/<type>/<id>` 的格式展现所有的数据。 例如，如果这是一个问题（issue），那么 `<type>` 字段就会是 “issues” 而不是 “pull”。
 
 `List-Post` 和 `List-Unsubscribe` 字段表示如果你的邮件客户端能够处理这些，那么你可以很容易地在列表中发贴或取消对这个相关帖子的订阅。 那会很有效率，就像在页面中点击静音按钮或在问题/合并请求页面点击 “Unsubscribe” 一样。
 
@@ -5634,7 +5634,7 @@ GitHub 只会显示令牌一次，所以记得一定要拷贝它。 现在可以
 
 这也会有一个提高频率上限的附加优点。 如果没有授权的话，你会被限制在一小时最多发起 60 次请求。 如果授权则可以一小时最多发起 5000 次请求。
 
-所以让我们利用它来对我们的其中一个问题进行评论。 想要对一个特定问题 Issue #6 留下一条评论。 必须使用刚刚生成的令牌作为 Authorization 头信息，发送一个到 `repos/&lt;user&gt;/&lt;repo&gt;/issues/&lt;num&gt;/comments` 的 HTTP POST 请求。
+所以让我们利用它来对我们的其中一个问题进行评论。 想要对一个特定问题 Issue #6 留下一条评论。 必须使用刚刚生成的令牌作为 Authorization 头信息，发送一个到 `repos/<user>/<repo>/issues/<num>/comments` 的 HTTP POST 请求。
 
 ```javascript
 $ curl -H "Content-Type: application/json" \
@@ -5715,7 +5715,7 @@ post '/payload' do
 end
 ```
 
-希望这相当容易做。 在这个 web 钩子处理器中我们浏览刚刚推送上来的每一个提交，在提交信息中查找字符串 'Signed-off-by' 并且最终使用 HTTP 向 `/repos/&lt;user&gt;/&lt;repo&gt;/statuses/&lt;commit_sha&gt;` API 接口发送一个带有状态的 POST 请求。
+希望这相当容易做。 在这个 web 钩子处理器中我们浏览刚刚推送上来的每一个提交，在提交信息中查找字符串 'Signed-off-by' 并且最终使用 HTTP 向 `/repos/<user>/<repo>/statuses/<commit_sha>` API 接口发送一个带有状态的 POST 请求。
 
 在本例中可以发送一个状态（'success', 'failure', 'error'）、一个发生了什么的描述信息、 一个用户可以了解更多信息的目标 URL 与一个 “context” 以防一个单独的提交有多个状态。 例如，一个测试服务可以提供一个状态与一个类似这样的验证服务也可能提供一个状态 — “context” 字段是用来区别它们的。
 
@@ -6078,7 +6078,7 @@ What now>
 
 ##### 暂存与取消暂存文件
 
-如果在 `What now&gt;` 提示符后键入 `u` 或 `2`（更新），它会问你想要暂存哪个文件：
+如果在 `What now>` 提示符后键入 `u` 或 `2`（更新），它会问你想要暂存哪个文件：
 
 ```console
 What now> u
@@ -6100,7 +6100,7 @@ Update>> 1,2
 Update>>
 ```
 
-每个文件前面的 `*` 意味着选中的文件将会被暂存。 如果在 `Update&gt;&gt;` 提示符后不输入任何东西并直接按回车，Git 将会暂存之前选择的文件：
+每个文件前面的 `*` 意味着选中的文件将会被暂存。 如果在 `Update>>` 提示符后不输入任何东西并直接按回车，Git 将会暂存之前选择的文件：
 
 ```console
 Update>>
@@ -6400,7 +6400,7 @@ Saved working directory and index state WIP on master: 1b65b17 added the index f
 
 ##### 从贮藏创建一个分支
 
-如果贮藏了一些工作，将它留在那儿了一会儿，然后继续在贮藏的分支上工作，在重新应用工作时可能会有问题。 如果应用尝试修改刚刚修改的文件，你会得到一个合并冲突并不得不解决它。 如果想要一个轻松的方式来再次测试贮藏的改动，可以运行 `git stash branch &lt;new branchname&gt;` 以你指定的分支名创建一个新分支，检出贮藏工作时所在的提交，重新在那应用工作，然后在应用成功后丢弃贮藏：
+如果贮藏了一些工作，将它留在那儿了一会儿，然后继续在贮藏的分支上工作，在重新应用工作时可能会有问题。 如果应用尝试修改刚刚修改的文件，你会得到一个合并冲突并不得不解决它。 如果想要一个轻松的方式来再次测试贮藏的改动，可以运行 `git stash branch <new branchname>` 以你指定的分支名创建一个新分支，检出贮藏工作时所在的提交，重新在那应用工作，然后在应用成功后丢弃贮藏：
 
 ```console
 $ git stash branch testchanges
@@ -6555,7 +6555,7 @@ Date:   Mon Mar 17 21:52:11 2008 -0700
 
 ##### 验证标签
 
-要验证一个签署的标签，可以运行 `git tag -v &lt;tag-name&gt;`。 这个命令使用 GPG 来验证签名。 为了验证能正常工作，签署者的公钥需要在你的钥匙链中。
+要验证一个签署的标签，可以运行 `git tag -v <tag-name>`。 这个命令使用 GPG 来验证签名。 为了验证能正常工作，签署者的公钥需要在你的钥匙链中。
 
 ```console
 $ git tag -v v1.4.2.1
@@ -7337,10 +7337,10 @@ $ tree
 | `reset --soft [commit]` | REF | NO | NO | YES |
 | `reset [commit]` | REF | YES | NO | YES |
 | `reset --hard [commit]` | REF | YES | YES | **NO** |
-| `checkout &lt;commit&gt;` | HEAD | YES | YES | YES |
+| `checkout <commit>` | HEAD | YES | YES | YES |
 | **File Level** |  |  |  |  |
-| `reset [commit] &lt;paths&gt;` | NO | YES | NO | YES |
-| `checkout [commit] &lt;paths&gt;` | NO | YES | YES | **NO** |
+| `reset [commit] <paths>` | NO | YES | NO | YES |
+| `checkout [commit] <paths>` | NO | YES | YES | **NO** |
 
 ### 7.8 高级合并
 
@@ -7742,7 +7742,7 @@ index 0399cd5,59727f0..0000000
 
 这种叫作“组合式差异”的格式会在每一行给你两列数据。 第一列为你显示 “ours” 分支与工作目录的文件区别（添加或删除）， 第二列显示 “theirs” 分支与工作目录的拷贝区别。
 
-所以在上面的例子中可以看到 `&lt;&lt;&lt;&lt;&lt;&lt;&lt;` 与 `&gt;&gt;&gt;&gt;&gt;&gt;&gt;` 行在工作拷贝中但是并不在合并的任意一边中。 这很有意义，合并工具因为我们的上下文被困住了，它期望我们去移除它们。
+所以在上面的例子中可以看到 `<<<<<<<` 与 `>>>>>>>` 行在工作拷贝中但是并不在合并的任意一边中。 这很有意义，合并工具因为我们的上下文被困住了，它期望我们去移除它们。
 
 如果我们解决冲突再次运行 `git diff`，我们将会看到同样的事情，但是它有一点帮助。
 
@@ -8277,7 +8277,7 @@ ad11ac80 GITPackUpload.m    (Scott 2009-03-24 150)
 
 当你知道问题是在哪里引入的情况下文件标注可以帮助你查找问题。 如果你不知道哪里出了问题，并且自从上次可以正常运行到现在已经有数十个或者上百个提交， 这个时候你可以使用 `git bisect` 来帮助查找。 `bisect` 命令会对你的提交历史进行二分查找来帮助你尽快找到是哪一个提交引入了问题。
 
-假设你刚刚在线上环境部署了你的代码，接着收到一些 bug 反馈， 但这些 bug 在你之前的开发环境里没有出现过，这让你百思不得其解。 你重新查看了你的代码，发现这个问题是可以被重现的，但是你不知道哪里出了问题。 你可以用 **二分法** 来找到这个问题。 首先执行 `git bisect start` 来启动，接着执行 `git bisect bad` 来告诉系统当前你所在的提交是有问题的。 然后你必须使用 `git bisect good &lt;good_commit&gt;`，告诉 bisect 已知的最后一次正常状态是哪次提交：
+假设你刚刚在线上环境部署了你的代码，接着收到一些 bug 反馈， 但这些 bug 在你之前的开发环境里没有出现过，这让你百思不得其解。 你重新查看了你的代码，发现这个问题是可以被重现的，但是你不知道哪里出了问题。 你可以用 **二分法** 来找到这个问题。 首先执行 `git bisect start` 来启动，接着执行 `git bisect bad` 来告诉系统当前你所在的提交是有问题的。 然后你必须使用 `git bisect good <good_commit>`，告诉 bisect 已知的最后一次正常状态是哪次提交：
 
 ```console
 $ git bisect start
@@ -8387,7 +8387,7 @@ Changes to be committed:
 
 > <span style="color:#f14e32">**Note（注）**</span>
 >
-> 由于 .gitmodules 文件中的 URL 是人们首先尝试克隆/拉取的地方，因此请尽可能确保你使用的 URL 大家都能访问。 例如，若你要使用的推送 URL 与他人的拉取 URL 不同，那么请使用他人能访问到的 URL。 你也可以根据自己的需要，通过在本地执行 `git config submodule.DbConnector.url &lt;私有URL&gt;` 来覆盖这个选项的值。 如果可行的话，一个相对路径会很有帮助。
+> 由于 .gitmodules 文件中的 URL 是人们首先尝试克隆/拉取的地方，因此请尽可能确保你使用的 URL 大家都能访问。 例如，若你要使用的推送 URL 与他人的拉取 URL 不同，那么请使用他人能访问到的 URL。 你也可以根据自己的需要，通过在本地执行 `git config submodule.DbConnector.url <私有URL>` 来覆盖这个选项的值。 如果可行的话，一个相对路径会很有帮助。
 
 在 `git status` 输出中列出的另一个是项目文件夹记录。 如果你运行 `git diff`，会看到类似下面的信息：
 
@@ -8694,7 +8694,7 @@ Submodules changed but not updated:
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
-默认情况下，`git pull` 命令会递归地抓取子模块的更改，如上面第一个命令的输出所示。 然而，它不会 **更新** 子模块。这点可通过 `git status` 命令看到，它会显示子模块“已修改”，且“有新的提交”。 此外，左边的尖括号（&lt;）指出了新的提交，表示这些提交已在 MainProject 中记录，但尚未在本地的 `DbConnector` 中检出。 为了完成更新，你需要运行 `git submodule update`：
+默认情况下，`git pull` 命令会递归地抓取子模块的更改，如上面第一个命令的输出所示。 然而，它不会 **更新** 子模块。这点可通过 `git status` 命令看到，它会显示子模块“已修改”，且“有新的提交”。 此外，左边的尖括号（<）指出了新的提交，表示这些提交已在 MainProject 中记录，但尚未在本地的 `DbConnector` 中检出。 为了完成更新，你需要运行 `git submodule update`：
 
 ```console
 $ git submodule update --init --recursive
@@ -9134,7 +9134,7 @@ Makefile	includes	scripts		src
 
 再说一遍，这真的不难，只是会让人有点儿困惑。
 
-新版的 Git（&gt;= 2.13）通过为 `git checkout` 命令添加 `--recurse-submodules` 选项简化了所有这些步骤， 它能为了我们要切换到的分支让子模块处于的正确状态。
+新版的 Git（>= 2.13）通过为 `git checkout` 命令添加 `--recurse-submodules` 选项简化了所有这些步骤， 它能为了我们要切换到的分支让子模块处于的正确状态。
 
 ```console
 $ git --version
@@ -9167,7 +9167,7 @@ nothing to commit, working tree clean
 
 这点非常让人困惑，因此当你的项目中拥有子模块时，可以总是使用 `git checkout --recurse-submodules`。 （对于没有 `--recurse-submodules` 选项的旧版 Git，在检出之后可使用 `git submodule update --init --recursive` 来让子模块处于正确的状态）。
 
-幸运的是，你可以通过 `git config submodule.recurse true` 设置 `submodule.recurse` 选项， 告诉 Git（&gt;=2.14）总是使用 `--recurse-submodules`。 如上所述，这也会让 Git 为每个拥有 `--recurse-submodules` 选项的命令（除了 `git clone`） 总是递归地在子模块中执行。
+幸运的是，你可以通过 `git config submodule.recurse true` 设置 `submodule.recurse` 选项， 告诉 Git（>=2.14）总是使用 `--recurse-submodules`。 如上所述，这也会让 Git 为每个拥有 `--recurse-submodules` 选项的命令（除了 `git clone`） 总是递归地在子模块中执行。
 
 ###### 从子目录切换到子模块
 
@@ -9547,7 +9547,7 @@ c6e1e95051d41771a649f3145423f8809d1a74d4 commit	refs/replace/81a708dd0e167a3f691
 $ git config --global credential.helper cache
 ```
 
-部分辅助工具有一些选项。 “store” 模式可以接受一个 `--file &lt;path&gt;` 参数，可以自定义存放密码的文件路径（默认是 `~/.git-credentials`）。 “cache” 模式有 `--timeout &lt;seconds&gt;` 参数，可以设置后台进程的存活时间（默认是 “900”，也就是 15 分钟）。 下面是一个配置 “store” 模式自定义路径的例子：
+部分辅助工具有一些选项。 “store” 模式可以接受一个 `--file <path>` 参数，可以自定义存放密码的文件路径（默认是 `~/.git-credentials`）。 “cache” 模式有 `--timeout <seconds>` 参数，可以设置后台进程的存活时间（默认是 “900”，也就是 15 分钟）。 下面是一个配置 “store” 模式自定义路径的例子：
 
 ```console
 $ git config --global credential.helper 'store --file ~/.my-credentials'
@@ -9597,7 +9597,7 @@ password=s3cre7
 | `/absolute/path/foo -xyz` | 执行 `/absolute/path/foo -xyz` |
 | `!f() { echo "password=s3cre7"; }; f` | `!` 后面的代码会在 shell 执行 |
 
-上面描述的辅助工具可以被称做 `git-credential-cache`、`git-credential-store` 之类，我们可以配置它们来接受命令行参数。 通常的格式是 “git-credential-foo [args] &lt;action&gt;” 标准输入/输出协议和 git-credential 一样，但它们使用的是一套稍微不太一样的行为：
+上面描述的辅助工具可以被称做 `git-credential-cache`、`git-credential-store` 之类，我们可以配置它们来接受命令行参数。 通常的格式是 “git-credential-foo [args] `<action>`” 标准输入/输出协议和 git-credential 一样，但它们使用的是一套稍微不太一样的行为：
 
 对于 `store` 和 `erase` 两个行为是不需要返回数据的（Git 也会忽略掉）。 然而对于 `get`，Git 对辅助工具的返回信息十分感兴趣。 如果辅助工具并不知道任何有用的信息，它就会直接退出而没有任何输出，但如果知道的话， 它就会在已存储信息的基础上扩充所提供的信息。 它的输出可看做一系列赋值语句，提供的任何内容都会取代 Git 已知的内容。
 
@@ -9926,7 +9926,7 @@ $ sudo chmod +x /usr/local/bin/extMerge
 $ sudo chmod +x /usr/local/bin/extDiff
 ```
 
-现在你可以修改配置文件来使用你自定义的合并和比较工具了。 这将涉及许多自定义设置：`merge.tool` 通知 Git 该使用哪个合并工具， `mergetool.&lt;tool&gt;.cmd` 规定命令运行的方式，`mergetool.&lt;tool&gt;.trustExitCode` 会通知 Git 程序的返回值是否表示合并操作成功，`diff.external` 通知 Git 该用什么命令做比较。 因此，你可以运行以下四条配置命令：
+现在你可以修改配置文件来使用你自定义的合并和比较工具了。 这将涉及许多自定义设置：`merge.tool` 通知 Git 该使用哪个合并工具， `mergetool.<tool>.cmd` 规定命令运行的方式，`mergetool.<tool>.trustExitCode` 会通知 Git 程序的返回值是否表示合并操作成功，`diff.external` 通知 Git 该用什么命令做比较。 因此，你可以运行以下四条配置命令：
 
 ```console
 $ git config --global merge.tool extMerge
@@ -11141,7 +11141,7 @@ Resetting to the latest refs/remotes/origin/trunk
 
 ###### 创建一个新的 SVN 分支
 
-要在 Subversion 中创建一个新分支，运行 `git svn branch &lt;new-branch&gt;`：
+要在 Subversion 中创建一个新分支，运行 `git svn branch <new-branch>`：
 
 ```console
 $ git svn branch opera
@@ -11728,7 +11728,7 @@ bob employeeX@example.com "Anon X. Mouse"
 joe employeeY@example.com "Anon Y. Mouse"
 ```
 
-每一行的格式都是 `&lt;user&gt; &lt;email&gt; "&lt;full name&gt;"`，创建了一个单独的用户映射。 前两行映射不同的邮箱地址到同一个 Perforce 用户账户。 当使用几个不同的邮箱地址（或改变邮箱地址）生成 Git 提交并且想要让他们映射到同一个 Perforce 用户时这会很有用。 当从一个 Perforce 变更集创建一个 Git 提交时，第一个匹配 Perforce 用户的行会被用作 Git 作者信息。
+每一行的格式都是 `<user> <email> "<full name>"`，创建了一个单独的用户映射。 前两行映射不同的邮箱地址到同一个 Perforce 用户账户。 当使用几个不同的邮箱地址（或改变邮箱地址）生成 Git 提交并且想要让他们映射到同一个 Perforce 用户时这会很有用。 当从一个 Perforce 变更集创建一个 Git 提交时，第一个匹配 Perforce 用户的行会被用作 Git 作者信息。
 
 最后两行从创建的 Git 提交中掩盖了 Bob 与 Joe 的真实名字与邮箱地址。 当你想要将一个内部项目开源，但不想将你的雇员目录公布到全世界时这很不错。 注意邮箱地址与全名需要是唯一的，除非想要所有的 Git 提交都属于一个虚构的作者。
 
@@ -12286,7 +12286,7 @@ Bob Jones <bob@company.com>
 Joe Smith <joe@company.com>
 ```
 
-在这个例子中，同一个人（Bob）使用不同的名字创建变更集，其中一个实际上是正确的， 另一个完全不符合 Git 提交的规范。hg-fast-export 通过对每一行应用规则 `"&lt;input&gt;"="&lt;output&gt;"`，将 `&lt;input&gt;` 映射到 `&lt;output&gt;` 来修正这个问题。 在 `&lt;input&gt;` 和 `&lt;output&gt;` 字符串中，所有 Python 的 `string_escape` 支持的转义序列都会被解释。如果作者映射文件中并不包含匹配的 `&lt;input&gt;`， 那么该作者将原封不动地被发送到 Git。 如果所有的用户名看起来都是正确的，那我们根本就不需要这个文件。 在本例中，我们会使文件看起来像这样：
+在这个例子中，同一个人（Bob）使用不同的名字创建变更集，其中一个实际上是正确的， 另一个完全不符合 Git 提交的规范。hg-fast-export 通过对每一行应用规则 `"<input>"="<output>"`，将 `<input>` 映射到 `<output>` 来修正这个问题。 在 `<input>` 和 `<output>` 字符串中，所有 Python 的 `string_escape` 支持的转义序列都会被解释。如果作者映射文件中并不包含匹配的 `<input>`， 那么该作者将原封不动地被发送到 Git。 如果所有的用户名看起来都是正确的，那我们根本就不需要这个文件。 在本例中，我们会使文件看起来像这样：
 
 ```
 "bob"="Bob Jones <bob@company.com>"
@@ -13194,11 +13194,11 @@ fdf4fc3344e67ab068f836878b6c4951e3b15f3d first commit
 
 *Figure 151. 包含分支引用的 Git 目录对象。*
 
-当运行类似于 `git branch &lt;branch&gt;` 这样的命令时，Git 实际上会运行 `update-ref` 命令， 取得当前所在分支最新提交对应的 SHA-1 值，并将其加入你想要创建的任何新引用中。
+当运行类似于 `git branch <branch>` 这样的命令时，Git 实际上会运行 `update-ref` 命令， 取得当前所在分支最新提交对应的 SHA-1 值，并将其加入你想要创建的任何新引用中。
 
 ##### HEAD 引用
 
-现在的问题是，当你执行 `git branch &lt;branch&gt;` 时，Git 如何知道最新提交的 SHA-1 值呢？ 答案是 HEAD 文件。
+现在的问题是，当你执行 `git branch <branch>` 时，Git 如何知道最新提交的 SHA-1 值呢？ 答案是 HEAD 文件。
 
 HEAD 文件通常是一个符号引用（symbolic reference），指向目前所在的分支。 所谓符号引用，表示它是一个指向其他引用的指针。
 
@@ -13465,7 +13465,7 @@ $ git remote add origin https://github.com/schacon/simplegit-progit
 	fetch = +refs/heads/*:refs/remotes/origin/*
 ```
 
-引用规范的格式由一个可选的 `+` 号和紧随其后的 `&lt;src&gt;:&lt;dst&gt;` 组成， 其中 `&lt;src&gt;` 是一个模式（pattern），代表远程版本库中的引用； `&lt;dst&gt;` 是本地跟踪的远程引用的位置。 `+` 号告诉 Git 即使在不能快进的情况下也要（强制）更新引用。
+引用规范的格式由一个可选的 `+` 号和紧随其后的 `<src>:<dst>` 组成， 其中 `<src>` 是一个模式（pattern），代表远程版本库中的引用； `<dst>` 是本地跟踪的远程引用的位置。 `+` 号告诉 Git 即使在不能快进的情况下也要（强制）更新引用。
 
 默认情况下，引用规范由 `git remote add origin` 命令自动生成， Git 获取服务器中 `refs/heads/` 下面的所有引用，并将它写入到本地的 `refs/remotes/origin/` 中。 所以，如果服务器上有一个 `master` 分支，你可以在本地通过下面任意一种方式来访问该分支上的提交记录：
 
@@ -13560,7 +13560,7 @@ $ git push origin master:refs/heads/qa/master
 $ git push origin :topic
 ```
 
-因为引用规范（的格式）是 `&lt;src&gt;:&lt;dst&gt;`，所以上述命令把 `&lt;src&gt;` 留空，意味着把远程版本库的 `topic` 分支定义为空值，也就是删除它。
+因为引用规范（的格式）是 `<src>:<dst>`，所以上述命令把 `<src>` 留空，意味着把远程版本库的 `topic` 分支定义为空值，也就是删除它。
 
 或者你可以使用更新的语法（自 Git v1.7.0 以后可用）：
 
@@ -14146,7 +14146,7 @@ Git 使用 `curl` 库通过 HTTP 来完成网络操作， 所以 **`GIT_CURL_VER
 
 ##### 比较和合并
 
-**`GIT_DIFF_OPTS`** 这个有点起错名字了。 有效值仅支持 `-u&lt;n&gt;` 或 `--unified=&lt;n&gt;`，用来控制在 `git diff` 命令中显示的内容行数。
+**`GIT_DIFF_OPTS`** 这个有点起错名字了。 有效值仅支持 `-u<n>` 或 `--unified=<n>`，用来控制在 `git diff` 命令中显示的内容行数。
 
 **`GIT_EXTERNAL_DIFF`** 用来覆盖 `diff.external` 配置的值。 如果设置了这个值， 当执行 `git diff` 时，Git 会调用该程序。
 
@@ -14235,7 +14235,7 @@ nothing to commit, working directory clean
 
 ##### 其它
 
-如果指定了 **`GIT_SSH`**， Git 连接 SSH 主机时会用指定的程序代替 `ssh`。 它会被用 `$GIT_SSH [username@]host [-p &lt;port&gt;] &lt;command&gt;` 的命令方式调用。 这不是配置定制 `ssh` 调用方式的最简单的方法; 它不支持额外的命令行参数， 所以你必须写一个封装脚本然后让 `GIT_SSH` 指向它。 可能用 `~/.ssh/config` 会更简单。
+如果指定了 **`GIT_SSH`**， Git 连接 SSH 主机时会用指定的程序代替 `ssh`。 它会被用 `$GIT_SSH [username@]host [-p <port>] <command>` 的命令方式调用。 这不是配置定制 `ssh` 调用方式的最简单的方法; 它不支持额外的命令行参数， 所以你必须写一个封装脚本然后让 `GIT_SSH` 指向它。 可能用 `~/.ssh/config` 会更简单。
 
 **`GIT_ASKPASS`** 覆盖了 `core.askpass` 配置。 这是 Git 需要向用户请求验证时用到的程序，它接受一个文本提示作为命令行参数，并在 `stdout` 中返回应答。 （查看 [凭证存储](#714-凭证存储) 访问更多相关内容）
 
@@ -14762,7 +14762,7 @@ pygit2.Repository("/path/to/repo") # 打开代码仓库
 
 ##### 起步
 
-有很多种方式可以让 JGit 连接你的项目，并依靠它去写代码。 最简单的方式也许就是使用 Maven。你可以通过在你的 pom.xml 文件里的 `&lt;dependencies&gt;` 标签中增加像下面这样的片段来完成这个整合。
+有很多种方式可以让 JGit 连接你的项目，并依靠它去写代码。 最简单的方式也许就是使用 Maven。你可以通过在你的 pom.xml 文件里的 `<dependencies>` 标签中增加像下面这样的片段来完成这个整合。
 
 ```xml
 <dependency>
@@ -15058,7 +15058,7 @@ Git 做的很多工作都有一种默认方式。 对于绝大多数工作而言
 
 ##### git help
 
-`git help` 命令用来显示任何命令的 Git 自带文档。 但是我们仅会在此附录中提到大部分最常用的命令，对于每一个命令的完整的可选项及标志列表，你可以随时运行 `git help &lt;command&gt;` 命令来了解。
+`git help` 命令用来显示任何命令的 Git 自带文档。 但是我们仅会在此附录中提到大部分最常用的命令，对于每一个命令的完整的可选项及标志列表，你可以随时运行 `git help <command>` 命令来了解。
 
 我们在 [获取帮助](#17-获取帮助) 一节中介绍了 `git help` 命令，同时在 [配置服务器](#44-配置服务器) 一节中给你展示了如何使用它来查找更多关于 `git shell` 的信息。
 
@@ -15220,7 +15220,7 @@ Git 有几个实现大部的分支及合并功能的实用命令。
 
 `git merge` 工具用来合并一个或者多个分支到你已经检出的分支中。 然后它将当前分支指针移动到合并结果上。
 
-我们首先在 [新建分支](#32-分支的新建与合并) 一节中介绍了 `git merge` 命令。 虽然它在本书的各种地方都有用到，但是 `merge` 命令只有几个变种，一般只是 `git merge &lt;branch&gt;` 带上一个你想合并进来的一个分支名称。
+我们首先在 [新建分支](#32-分支的新建与合并) 一节中介绍了 `git merge` 命令。 虽然它在本书的各种地方都有用到，但是 `merge` 命令只有几个变种，一般只是 `git merge <branch>` 带上一个你想合并进来的一个分支名称。
 
 我们在 [分叉的公开项目](#52-向一个项目贡献) 的后面介绍了如何做一个 `squashed merge` （指 Git 合并时将其当作一个新的提交而不是记录你合并时的分支的历史记录。）
 
@@ -15248,7 +15248,7 @@ Git 有几个实现大部的分支及合并功能的实用命令。
 
 在 [私有小型团队](#52-向一个项目贡献) 和 [提交区间](#71-选择修订版本) 章节中，我们介绍了在使用 `git log` 命令时用 `branchA..branchB` 的语法来查看一个分支相对于另一个分支, 哪一些提交是唯一的。 在 [提交区间](#71-选择修订版本) 一节中我们作了更多介绍。
 
-在 &lt;_merge_log&gt;&gt; 和 [三点](#71-选择修订版本) 章节中，我们介绍了 `branchA…​branchB` 格式和 `--left-right` 语法来查看哪些仅其中一个分支。 在 [合并日志](#78-高级合并) 一节中我们还研究了如何使用 `--merge` 选项来帮助合并冲突调试，同样也使用 `--cc` 选项来查看在你历史记录中的合并提交的冲突。
+在 [合并日志](#78-高级合并) 和 [三点](#71-选择修订版本) 章节中，我们介绍了 `branchA…​branchB` 格式和 `--left-right` 语法来查看哪些仅其中一个分支。 在 [合并日志](#78-高级合并) 一节中我们还研究了如何使用 `--merge` 选项来帮助合并冲突调试，同样也使用 `--cc` 选项来查看在你历史记录中的合并提交的冲突。
 
 在 [引用日志](#71-选择修订版本) 一节中我们使用此工具和 `-g` 选项 而不是遍历分支来查看 Git 的 `reflog`。
 
@@ -15322,7 +15322,7 @@ Git 有几个实现大部的分支及合并功能的实用命令。
 
 此命令在 [远程仓库的使用](#25-远程仓库的使用) 一节中做了详细的介绍，包括列举、添加、移除、重命名功能。
 
-几乎在此书的后续章节中都有使用此命令，但是一般是以 `git remote add &lt;name&gt; &lt;url&gt;` 这样的标准格式。
+几乎在此书的后续章节中都有使用此命令，但是一般是以 `git remote add <name> <url>` 这样的标准格式。
 
 ##### git archive
 
